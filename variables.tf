@@ -9,6 +9,11 @@ Optional:
     - description
     - encrypted
     - value
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -18,6 +23,12 @@ EOT
     description             = optional(string)
     encrypted               = optional(bool)
     value                   = optional(number)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
